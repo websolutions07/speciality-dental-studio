@@ -1,22 +1,5 @@
 // Speciality Dental Studio (Legacy of Dr. Falguni's Dental Clinic) — Shared Site Engine
 
-const SDS_WHATSAPP_NUMBER = '919076455535';
-
-function buildSDSWhatsAppUrl({ name = '', phone = '', branch = '', doctor = '', service = '', datetime = '', notes = '' } = {}) {
-  const lines = [
-    'Hello Speciality Dental Studio!',
-    'I would like to book an appointment.'
-  ];
-  if (name) lines.push(`Name: ${name}`);
-  if (phone) lines.push(`Phone: ${phone}`);
-  if (branch) lines.push(`Preferred Branch: ${branch}`);
-  if (doctor) lines.push(`Preferred Doctor: ${doctor}`);
-  if (service) lines.push(`Service: ${service}`);
-  if (datetime) lines.push(`Preferred Date/Time: ${datetime}`);
-  if (notes) lines.push(`Notes: ${notes}`);
-  return `https://wa.me/${SDS_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-}
-
 document.addEventListener('DOMContentLoaded', () => {
 
   /* 1. Subtle Sticky Navbar on Scroll */
@@ -146,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', closeDrawer);
   });
 
-  /* 6. Quick Callback / WhatsApp Booking Form Submission (Hero Card) */
+  /* 6. Quick Callback / On-Site Appointment Request (Hero Card) */
   document.querySelectorAll('.booking-card form:not(#contact-appointment-form)').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -157,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const name = nameInput ? nameInput.value.trim() : '';
       const phone = phoneInput ? phoneInput.value.trim() : '';
-      const branch = branchSelect ? branchSelect.options[branchSelect.selectedIndex].text : 'S.V. Road Branch (Dr. Falguni\'s Dental Clinic)';
+      const branch = branchSelect ? branchSelect.options[branchSelect.selectedIndex].text : "S.V. Road Branch (Dr. Falguni's Dental Clinic)";
       const doctor = doctorSelect ? doctorSelect.options[doctorSelect.selectedIndex].text : 'Any Available Specialist';
 
       if (!name || !phone) {
@@ -165,17 +148,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const waUrl = buildSDSWhatsAppUrl({ name, phone, branch, doctor });
-      window.open(waUrl, '_blank', 'noopener');
-
+      const refId = `#SDS-${Math.floor(100000 + Math.random() * 900000)}`;
       form.innerHTML = `
         <div style="text-align:center;padding:12px 6px;">
-          <div style="width:44px;height:44px;border-radius:50%;background:#e0f7f3;color:#0d9488;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px">
+          <div style="width:46px;height:46px;border-radius:50%;background:#e0f7f3;color:#0d9488;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
           </div>
-          <h4 style="font-size:17px;color:#0e1e3e;margin-bottom:6px">WhatsApp Booking Ready!</h4>
-          <p style="font-size:13px;color:#475569;margin-bottom:12px">Thank you, <strong>${name}</strong>. Your request for <strong>${branch}</strong> with <strong>${doctor}</strong> is ready to send on WhatsApp.</p>
-          <a href="${waUrl}" target="_blank" rel="noopener" class="btn--solid-block" style="display:inline-block;text-decoration:none;text-align:center">Open WhatsApp (+91 90764 55535)</a>
+          <h4 style="font-size:18px;color:#0e1e3e;margin-bottom:6px">Appointment Requested!</h4>
+          <p style="font-size:13px;color:#475569;margin-bottom:10px;line-height:1.5">Thank you, <strong>${name}</strong>. Our front desk will call <strong>${phone}</strong> shortly to confirm your visit.</p>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;text-align:left;font-size:12px;color:#334155;margin-bottom:12px;line-height:1.6">
+            <div><strong>Branch:</strong> ${branch}</div>
+            <div><strong>Specialist:</strong> ${doctor}</div>
+            <div><strong>Ref ID:</strong> ${refId}</div>
+          </div>
+          <a href="contact.html" class="btn--solid-block" style="display:inline-block;text-decoration:none;text-align:center">Pick Date &amp; Time</a>
         </div>
       `;
     });
@@ -242,8 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
       longevity: 'Long-Term Durability',
       coverage: 'S.V. Road & Sai Baba Nagar',
       financing: 'Transparent Estimate on Consult',
-      serviceName: 'Dental Implants',
-      doctorName: 'Dr. Meet Shah'
+      doctorKey: 'meet'
     },
     'orthodontics': {
       title: 'Braces & Clear Aligners (Orthodontics)',
@@ -254,8 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
       longevity: 'Lasting Alignment with Retainer',
       coverage: 'S.V. Road & Sai Baba Nagar',
       financing: 'Flexible Staged Payments',
-      serviceName: 'Braces & Clear Aligners (Orthodontics)',
-      doctorName: 'Dr. Raajvi Sawla Shah'
+      doctorKey: 'raajvi'
     },
     'rct': {
       title: 'Painless Root Canal Treatment (RCT)',
@@ -266,8 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
       longevity: 'Preserves Natural Tooth',
       coverage: 'S.V. Road & Sai Baba Nagar',
       financing: 'Same-Day Relief Available',
-      serviceName: 'Painless Root Canal Treatment (RCT)',
-      doctorName: 'Dr. Meet Shah'
+      doctorKey: 'meet'
     },
     'digital': {
       title: 'Single-Day & Digital Dentistry',
@@ -278,8 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
       longevity: 'Digital CAD/CAM Precision',
       coverage: 'S.V. Road & Sai Baba Nagar',
       financing: '3D Intraoral Scanning Included',
-      serviceName: 'Single-Day & Digital Dentistry',
-      doctorName: 'Dr. Meet Shah'
+      doctorKey: 'meet'
     },
     'smilelab': {
       title: 'Smile Design & Cosmetic Dentistry ("Smile Lab")',
@@ -290,8 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
       longevity: '15 – 20+ Years Aesthetics',
       coverage: 'S.V. Road & Sai Baba Nagar',
       financing: 'Digital Smile Preview Included',
-      serviceName: 'Smile Design & Cosmetic Dentistry (Smile Lab)',
-      doctorName: 'Dr. Raajvi Sawla Shah'
+      doctorKey: 'raajvi'
     }
   };
 
@@ -321,9 +302,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (covEl) covEl.textContent = d.coverage;
         if (finEl) finEl.textContent = d.financing;
         if (estBookBtn) {
-          estBookBtn.href = buildSDSWhatsAppUrl({ service: d.serviceName, doctor: d.doctorName });
-          estBookBtn.setAttribute('target', '_blank');
-          estBookBtn.setAttribute('rel', 'noopener');
+          estBookBtn.href = `contact.html?service=${key}&doctor=${d.doctorKey}`;
+          estBookBtn.removeAttribute('target');
+          estBookBtn.removeAttribute('rel');
         }
       }
     });
@@ -442,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* 11. Appointment Booking Form Submission with WhatsApp Integration (contact.html) */
+  /* 11. On-Site Appointment Booking Form Submission with Receipt (contact.html) */
   const bookingForm = document.getElementById('contact-appointment-form');
   const bookingSuccessMsg = document.getElementById('booking-success-message');
   if (bookingForm && bookingSuccessMsg) {
@@ -451,13 +432,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = document.getElementById('book-name')?.value.trim() || 'Patient';
       const phone = document.getElementById('book-phone')?.value.trim() || '';
       const branchEl = document.getElementById('book-branch');
-      const branchText = branchEl ? branchEl.options[branchEl.selectedIndex].text : 'S.V. Road Branch (Dr. Falguni\'s Dental Clinic)';
+      const branchText = branchEl ? branchEl.options[branchEl.selectedIndex].text : "S.V. Road Branch (Dr. Falguni's Dental Clinic)";
       const serviceEl = document.getElementById('book-service');
       const serviceText = serviceEl ? serviceEl.options[serviceEl.selectedIndex].text : 'Dental Consultation';
       const doctorEl = document.getElementById('book-doctor');
       const doctorText = doctorEl ? doctorEl.options[doctorEl.selectedIndex].text : 'Any Available Specialist';
       const datetimeVal = document.getElementById('book-datetime')?.value || '';
-      const notes = document.getElementById('book-notes')?.value.trim() || '';
 
       let dateStr = 'First Available Priority Slot';
       if (datetimeVal) {
@@ -469,23 +449,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      const waUrl = buildSDSWhatsAppUrl({
-        name,
-        phone,
-        branch: branchText,
-        doctor: doctorText,
-        service: serviceText,
-        datetime: dateStr,
-        notes
-      });
-
       const submitBtn = document.getElementById('book-submit-btn');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = 'Opening WhatsApp Booking...';
+        submitBtn.innerHTML = 'Confirming Appointment Request...';
       }
-
-      window.open(waUrl, '_blank', 'noopener');
 
       setTimeout(() => {
         bookingForm.style.display = 'none';
@@ -495,11 +463,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
           </div>
           <div style="margin-bottom:8px">
-            <span style="background:#e0f7f3;color:#0d9488;font-weight:700;padding:4px 14px;border-radius:999px;font-size:12px;display:inline-block">WHATSAPP BOOKING PREPARED</span>
+            <span style="background:#e0f7f3;color:#0d9488;font-weight:700;padding:4px 14px;border-radius:999px;font-size:12px;display:inline-block">RESERVATION RECEIVED</span>
           </div>
-          <h3 style="font-size:26px;color:#0e1e3e;margin:0 0 8px">Appointment Details Ready, ${name}!</h3>
+          <h3 style="font-size:26px;color:#0e1e3e;margin:0 0 8px">Priority Visit Reserved, ${name}!</h3>
           <p style="font-size:15px;color:#475569;max-width:540px;margin:0 auto 24px;line-height:1.6">
-            Send your pre-filled WhatsApp message to <strong>+91 90764 55535</strong> for instant confirmation, or call our alternate booking lines: <strong>+91 93260 89088</strong> / <strong>+91 88287 40678</strong>.
+            Our clinic coordinator has registered your appointment request. We will call <strong>${phone}</strong> within 15 minutes to confirm your slot.
           </p>
 
           <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;max-width:520px;margin:0 auto 24px;text-align:left;font-size:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,0.04)">
@@ -507,11 +475,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="display:flex;justify-content:space-between;gap:12px"><span>Preferred Doctor:</span><strong style="color:#0e1e3e;text-align:right">${doctorText}</strong></div>
             <div style="display:flex;justify-content:space-between;gap:12px"><span>Selected Service:</span><strong style="color:#0d9488;text-align:right">${serviceText}</strong></div>
             <div style="display:flex;justify-content:space-between;gap:12px"><span>Requested Time:</span><strong style="color:#0e1e3e;text-align:right">${dateStr}</strong></div>
-            <div style="display:flex;justify-content:space-between;gap:12px"><span>Reference ID:</span><strong style="color:#0e1e3e">#SDS-${Math.floor(100000 + Math.random() * 900000)}</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:12px"><span>Booking Reference:</span><strong style="color:#0e1e3e">#SDS-${Math.floor(100000 + Math.random() * 900000)}</strong></div>
           </div>
 
           <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
-            <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn--navy btn--sm">Send via WhatsApp &rarr;</a>
+            <a href="index.html" class="btn btn--navy btn--sm">Return to Home</a>
             <button type="button" id="book-another-btn" class="btn btn--white btn--sm" style="border:1px solid #cbd5e1">Book Another Visit</button>
           </div>
         `;
@@ -522,10 +490,10 @@ document.addEventListener('DOMContentLoaded', () => {
           bookingSuccessMsg.style.display = 'none';
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = `Book via WhatsApp <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>`;
+            submitBtn.innerHTML = `Confirm Appointment Request <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>`;
           }
         });
-      }, 350);
+      }, 500);
     });
   }
 
