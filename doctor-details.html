@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Meet the 3 Dental Specialists at Speciality Dental Studio (Legacy of Dr. Falguni's Dental Clinic): Dr. Falguni Shah, Dr. Meet Shah, and Dr. Raajvi Sawla Shah in Borivali West, Mumbai.">
+<title>Our Doctors (3 Specialists) — Speciality Dental Studio</title>
+<link rel="stylesheet" href="css/style.css?v=20261211aska">
+<style>
+  .doctor-profile-section {
+    padding: 130px 0 80px;
+    background: #ffffff;
+  }
+  .doctor-switch-bar {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+  .doc-tab-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 24px 10px 12px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    color: var(--navy-800);
+  }
+  .doc-tab-pill:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+  }
+  .doc-tab-pill.is-active {
+    background: #ffffff;
+    border-color: #0d9488;
+    box-shadow: 0 10px 25px rgba(13, 148, 136, 0.2);
+    color: #0d9488;
+  }
+  .doc-tab-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .doc-tab-name {
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .doc-tab-role {
+    font-size: 12px;
+    color: var(--gray-500);
+    display: block;
+  }
+
+  .doctor-card-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 50px;
+    align-items: start;
+    background: #f8fafc;
+    border-radius: 28px;
+    padding: 44px;
+    border: 1px solid rgba(14, 30, 61, 0.08);
+    box-shadow: 0 16px 45px rgba(10, 20, 45, 0.04);
+  }
+  .doctor-photo-card {
+    border-radius: 22px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+    border: 1px solid rgba(14, 30, 61, 0.06);
+  }
+  .doctor-main-photo {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    object-position: center 12%;
+    display: block;
+  }
+  .doctor-meta-block {
+    padding: 24px;
+  }
+  .doctor-meta-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy-800);
+    margin-bottom: 4px;
+  }
+  .doctor-meta-dept {
+    font-size: 13.5px;
+    color: #0d9488;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .doctor-key-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--gray-600);
+    border-top: 1px solid var(--gray-200);
+    padding-top: 18px;
+    margin-bottom: 24px;
+  }
+  .doctor-key-facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .doctor-key-facts strong {
+    color: var(--navy-800);
+    text-align: right;
+  }
+
+  .doctor-bio-pane {
+    display: none;
+    animation: fadeInBio 0.35s ease forwards;
+  }
+  .doctor-bio-pane.is-active {
+    display: block;
+  }
+  @keyframes fadeInBio {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 980px) {
+    .doctor-card-layout {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+    .doctor-main-photo {
+      height: 360px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav is-solid">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="Speciality Dental Studio"><img src="images/sds-logo.svg" alt="Speciality Dental Studio Logo" class="logo-emblem"><span>Speciality Dental Studio</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="doctor-details.html" class="active"><strong>Doctors</strong></a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right" style="display:flex;align-items:center;gap:14px">
+      <a href="https://wa.me/919076455535?text=Hello%20Speciality%20Dental%20Studio!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn--white btn--sm" style="padding:8px 18px;font-size:14px">Book via WhatsApp <span class="icon-badge" style="width:28px;height:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav-overlay" id="mobile-overlay"></div>
+<div class="mobile-nav-drawer" id="mobile-drawer">
+  <button class="close-btn" id="mobile-close">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="services.html">Services</a>
+  <a href="services-details.html">Service Details</a>
+  <a href="doctor-details.html"><strong>Our Doctors (3 Specialists)</strong></a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Book Appointment</a>
+</div>
+
+<!-- DOCTORS PROFILE SECTION -->
+<section class="doctor-profile-section">
+  <div class="container">
+    <div class="section-head center" style="margin-bottom:36px">
+      <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L13.8 9.2 21 11 13.8 12.8 12 20 10.2 12.8 3 11 10.2 9.2 12 2Z"/></svg> Multi-Specialist Team &bull; Since 1991</span>
+      <h2>Meet Our <span class="accent">Three Specialists</span></h2>
+      <p>Experience &amp; Technology Since 1991 &mdash; select a specialist below to view their full profile and book directly via WhatsApp.</p>
+    </div>
+
+    <!-- 3-DOCTOR SWITCHER TABS -->
+    <div class="doctor-switch-bar" role="tablist" aria-label="Choose Specialist">
+      <button type="button" class="doc-tab-pill detail-tab-btn is-active" data-target="#falguni" role="tab" aria-selected="true">
+        <img src="images/doctor_falguni.png" alt="Dr. Falguni Shah" class="doc-tab-avatar">
+        <div style="text-align:left">
+          <span class="doc-tab-name">Dr. Falguni Shah</span>
+          <span class="doc-tab-role">Founder &amp; Senior Surgeon</span>
+        </div>
+      </button>
+
+      <button type="button" class="doc-tab-pill detail-tab-btn" data-target="#meet" role="tab" aria-selected="false">
+        <img src="images/doctor_meet.png" alt="Dr. Meet Shah" class="doc-tab-avatar">
+        <div style="text-align:left">
+          <span class="doc-tab-name">Dr. Meet Shah</span>
+          <span class="doc-tab-role">Surgeon &amp; Implantologist</span>
+        </div>
+      </button>
+
+      <button type="button" class="doc-tab-pill detail-tab-btn" data-target="#raajvi" role="tab" aria-selected="false">
+        <img src="images/doctor_raajvi.png" alt="Dr. Raajvi Sawla Shah" class="doc-tab-avatar">
+        <div style="text-align:left">
+          <span class="doc-tab-name">Dr. Raajvi Sawla Shah</span>
+          <span class="doc-tab-role">Orthodontist &amp; Smile Design</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- DOCTOR 1: DR. FALGUNI SHAH -->
+    <div class="detail-pane is-active" id="falguni">
+      <div class="doctor-card-layout">
+        <div>
+          <div class="doctor-photo-card">
+            <img src="images/doctor_falguni.png" alt="Dr. Falguni Shah" class="doctor-main-photo">
+            <div class="doctor-meta-block">
+              <div class="doctor-meta-title">Dr. Falguni Shah</div>
+              <div class="doctor-meta-dept">Founder &amp; Senior Dental Surgeon</div>
+              <div class="doctor-key-facts">
+                <div><span>Practicing Since:</span><strong>1991 (30+ Years)</strong></div>
+                <div><span>Primary Focus:</span><strong>Family &amp; Full-Mouth Rehab</strong></div>
+                <div><span>Clinic Legacy:</span><strong>Dr. Falguni's Dental Clinic</strong></div>
+                <div><span>Branches:</span><strong>S.V. Road &amp; Sai Baba Nagar</strong></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <a href="https://wa.me/919076455535?text=Hello%20Speciality%20Dental%20Studio!%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Falguni%20Shah." target="_blank" rel="noopener" class="btn btn--navy" style="width:100%;justify-content:center">Book Dr. Falguni on WhatsApp <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+                <a href="contact.html?doctor=falguni" class="btn btn--white btn--sm" style="width:100%;justify-content:center;border:1px solid #cbd5e1">Use Online Booking Form</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L13.8 9.2 21 11 13.8 12.8 12 20 10.2 12.8 3 11 10.2 9.2 12 2Z"/></svg> Founder &amp; Senior Dental Surgeon</span>
+          <h2 style="font-size:34px;color:var(--navy-800);margin:10px 0 18px">30+ Years of Trusted Patient-First Care Since 1991</h2>
+          <p style="font-size:16px;line-height:1.75;color:var(--gray-600);margin-bottom:18px">
+            <strong>Dr. Falguni Shah</strong> is the Founder &amp; Senior Dental Surgeon behind the legacy of Dr. Falguni's Dental Clinic and Speciality Dental Studio. Practicing since 1991 in Borivali West, she has cared for multi-generational Mumbai families with an unwavering focus on conservative, ethical, and compassionate dentistry.
+          </p>
+          <p style="font-size:16px;line-height:1.75;color:var(--gray-600);margin-bottom:28px">
+            Known for her calm demeanor and clinical thoroughness, Dr. Falguni Shah specializes in comprehensive family dentistry, complex full-mouth rehabilitation, restorative planning, and long-term preventive oral health.
+          </p>
+
+          <div style="background:#ffffff;border-radius:20px;padding:26px;border:1px solid rgba(14,30,61,0.08);margin-bottom:30px">
+            <h4 style="font-size:18px;color:var(--navy-800);margin-bottom:16px">Clinical Areas of Focus</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14.5px;color:var(--gray-700)">
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Comprehensive Family Dentistry</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Full-Mouth Rehabilitation</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Restorative Crowns &amp; Bridges</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Preventive &amp; Geriatric Care</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Conservative Tooth Preservation</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Patient-First Consultation Planning</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:28px;align-items:center;padding:18px 24px;background:#ffffff;border-radius:16px;border:1px solid rgba(14,30,61,0.06);flex-wrap:wrap">
+            <div>
+              <div style="font-size:12.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.04em">Borivali West Branches</div>
+              <div style="font-size:15px;font-weight:800;color:var(--navy-800)">S.V. Road &amp; Sai Baba Nagar</div>
+            </div>
+            <div style="width:1px;height:36px;background:var(--gray-200)"></div>
+            <div>
+              <div style="font-size:12.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.04em">WhatsApp &amp; Direct Booking</div>
+              <div style="font-size:16px;font-weight:800;color:#0d9488"><a href="tel:+919076455535" style="color:inherit;text-decoration:none">+91 90764 55535</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCTOR 2: DR. MEET SHAH -->
+    <div class="detail-pane" id="meet">
+      <div class="doctor-card-layout">
+        <div>
+          <div class="doctor-photo-card">
+            <img src="images/doctor_meet.png" alt="Dr. Meet Shah" class="doctor-main-photo">
+            <div class="doctor-meta-block">
+              <div class="doctor-meta-title">Dr. Meet Shah</div>
+              <div class="doctor-meta-dept">Dental Surgeon &amp; Implantologist</div>
+              <div class="doctor-key-facts">
+                <div><span>Specialty:</span><strong>Implants &amp; Digital Dentistry</strong></div>
+                <div><span>Key Focus:</span><strong>Single-Day Care &amp; Painless RCT</strong></div>
+                <div><span>Practice:</span><strong>Speciality Dental Studio</strong></div>
+                <div><span>Branches:</span><strong>S.V. Road &amp; Sai Baba Nagar</strong></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <a href="https://wa.me/919076455535?text=Hello%20Speciality%20Dental%20Studio!%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Meet%20Shah." target="_blank" rel="noopener" class="btn btn--navy" style="width:100%;justify-content:center">Book Dr. Meet on WhatsApp <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+                <a href="contact.html?doctor=meet" class="btn btn--white btn--sm" style="width:100%;justify-content:center;border:1px solid #cbd5e1">Use Online Booking Form</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L13.8 9.2 21 11 13.8 12.8 12 20 10.2 12.8 3 11 10.2 9.2 12 2Z"/></svg> Dental Surgeon &amp; Implantologist</span>
+          <h2 style="font-size:34px;color:var(--navy-800);margin:10px 0 18px">Modern Implants, Painless RCT &amp; Single-Day Digital Workflows</h2>
+          <p style="font-size:16px;line-height:1.75;color:var(--gray-600);margin-bottom:18px">
+            <strong>Dr. Meet Shah</strong> specializes in Dental Implants, Single-Day Dentistry, painless Root Canal Treatments (RCT), and modern digital dental workflows at Speciality Dental Studio.
+          </p>
+          <p style="font-size:16px;line-height:1.75;color:var(--gray-600);margin-bottom:28px">
+            By pairing digital scanning and guided implant protocols with comfortable pain-free anesthesia, Dr. Meet Shah delivers precise, durable restorations with fewer visits and faster recovery.
+          </p>
+
+          <div style="background:#ffffff;border-radius:20px;padding:26px;border:1px solid rgba(14,30,61,0.08);margin-bottom:30px">
+            <h4 style="font-size:18px;color:var(--navy-800);margin-bottom:16px">Clinical Areas of Focus</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14.5px;color:var(--gray-700)">
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Dental Implants</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Single-Day &amp; Digital Dentistry</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Painless Root Canal Treatment (RCT)</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Digital CAD/CAM Restorations</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Implant-Supported Prosthetics</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Gentle Micro-Endodontics</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:28px;align-items:center;padding:18px 24px;background:#ffffff;border-radius:16px;border:1px solid rgba(14,30,61,0.06);flex-wrap:wrap">
+            <div>
+              <div style="font-size:12.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.04em">Borivali West Branches</div>
+              <div style="font-size:15px;font-weight:800;color:var(--navy-800)">S.V. Road &amp; Sai Baba Nagar</div>
+            </div>
+            <div style="width:1px;height:36px;background:var(--gray-200)"></div>
+            <div>
+              <div style="font-size:12.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.04em">WhatsApp &amp; Direct Booking</div>
+              <div style="font-size:16px;font-weight:800;color:#0d9488"><a href="tel:+919076455535" style="color:inherit;text-decoration:none">+91 90764 55535</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCTOR 3: DR. RAAJVI SAWLA SHAH -->
+    <div class="detail-pane" id="raajvi">
+      <div class="doctor-card-layout">
+        <div>
+          <div class="doctor-photo-card">
+            <img src="images/doctor_raajvi.png" alt="Dr. Raajvi Sawla Shah" class="doctor-main-photo">
+            <div class="doctor-meta-block">
+              <div class="doctor-meta-title">Dr. Raajvi Sawla Shah</div>
+              <div class="doctor-meta-dept">Orthodontist &amp; Smile Design Specialist</div>
+              <div class="doctor-key-facts">
+                <div><span>Also Known As:</span><strong>Dr. Raajvi Shah</strong></div>
+                <div><span>Specialty:</span><strong>Orthodontics &amp; Smile Lab</strong></div>
+                <div><span>Key Focus:</span><strong>Braces &amp; Clear Aligners</strong></div>
+                <div><span>Branches:</span><strong>S.V. Road &amp; Sai Baba Nagar</strong></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <a href="https://wa.me/919076455535?text=Hello%20Speciality%20Dental%20Studio!%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Raajvi%20Sawla%20Shah." target="_blank" rel="noopener" class="btn btn--navy" style="width:100%;justify-content:center">Book Dr. Raajvi on WhatsApp <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+                <a href="contact.html?doctor=raajvi" class="btn btn--white btn--sm" style="width:100%;justify-content:center;border:1px solid #cbd5e1">Use Online Booking Form</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L13.8 9.2 21 11 13.8 12.8 12 20 10.2 12.8 3 11 10.2 9.2 12 2Z"/></svg> Orthodontist &amp; Smile Design Specialist</span>
+          <h2 style="font-size:34px;color:var(--navy-800);margin:10px 0 18px">Personalized Orthodontics, Clear Aligners &amp; Smile Lab Artistry</h2>
+          <p style="font-size:16px;line-height:1.75;color:var(--gray-600);margin-bottom:18px">
+            <strong>Dr. Raajvi Sawla Shah (Dr. Raajvi Shah)</strong> leads Orthodontics and Smile Design ("Smile Lab") at Speciality Dental Studio, crafting balanced, confident smiles for children, teenagers, and adults.
+          </p>
+          <p style="font-size:16px;line-height:1.75;color:var(--gray-600);margin-bottom:28px">
+            Specializing in Braces, Clear Aligners, and Smile Lab aesthetics, she designs individualized orthodontic and cosmetic treatment plans that respect natural facial symmetry and long-term bite harmony.
+          </p>
+
+          <div style="background:#ffffff;border-radius:20px;padding:26px;border:1px solid rgba(14,30,61,0.08);margin-bottom:30px">
+            <h4 style="font-size:18px;color:var(--navy-800);margin-bottom:16px">Clinical Areas of Focus</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14.5px;color:var(--gray-700)">
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Clear Aligners</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Metal &amp; Ceramic Braces</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Smile Design ("Smile Lab")</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Cosmetic Veneers &amp; Bonding</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Teen &amp; Adult Orthodontics</div>
+              <div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Digital Smile Simulation</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:28px;align-items:center;padding:18px 24px;background:#ffffff;border-radius:16px;border:1px solid rgba(14,30,61,0.06);flex-wrap:wrap">
+            <div>
+              <div style="font-size:12.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.04em">Borivali West Branches</div>
+              <div style="font-size:15px;font-weight:800;color:var(--navy-800)">S.V. Road &amp; Sai Baba Nagar</div>
+            </div>
+            <div style="width:1px;height:36px;background:var(--gray-200)"></div>
+            <div>
+              <div style="font-size:12.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.04em">WhatsApp &amp; Direct Booking</div>
+              <div style="font-size:16px;font-weight:800;color:#0d9488"><a href="tel:+919076455535" style="color:inherit;text-decoration:none">+91 90764 55535</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL 3 SPECIALISTS QUICK OVERVIEW GRID -->
+    <div style="margin-top:64px">
+      <div class="section-head center" style="margin-bottom:32px">
+        <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L13.8 9.2 21 11 13.8 12.8 12 20 10.2 12.8 3 11 10.2 9.2 12 2Z"/></svg> Collaborative Care</span>
+        <h3 style="font-size:28px;color:var(--navy-800)">All Three Specialists Under One Roof</h3>
+      </div>
+      <div class="team-grid">
+        <div class="doctor-home-card" style="background:#f8fafc;border:1px solid rgba(14,30,61,0.08)">
+          <a href="#falguni" class="doctor-home-img-wrap detail-tab-btn" data-target="#falguni">
+            <img src="images/doctor_falguni.png" alt="Dr. Falguni Shah" class="doctor-home-img">
+            <span class="doctor-home-badge">Since 1991</span>
+          </a>
+          <div class="doctor-home-body">
+            <div class="doctor-home-header">
+              <h3><a href="#falguni" class="detail-tab-btn" data-target="#falguni">Dr. Falguni Shah</a></h3>
+              <div class="doctor-home-role">Founder &amp; Senior Dental Surgeon</div>
+            </div>
+            <p class="doctor-home-bio">30+ years of clinical excellence, family dentistry, full-mouth rehabilitation, and patient-first care.</p>
+          </div>
+        </div>
+
+        <div class="doctor-home-card" style="background:#f8fafc;border:1px solid rgba(14,30,61,0.08)">
+          <a href="#meet" class="doctor-home-img-wrap detail-tab-btn" data-target="#meet">
+            <img src="images/doctor_meet.png" alt="Dr. Meet Shah" class="doctor-home-img">
+            <span class="doctor-home-badge">Implantologist</span>
+          </a>
+          <div class="doctor-home-body">
+            <div class="doctor-home-header">
+              <h3><a href="#meet" class="detail-tab-btn" data-target="#meet">Dr. Meet Shah</a></h3>
+              <div class="doctor-home-role">Dental Surgeon &amp; Implantologist</div>
+            </div>
+            <p class="doctor-home-bio">Dental Implants, Single-Day Dentistry, Painless Root Canal Treatments (RCT), and digital workflows.</p>
+          </div>
+        </div>
+
+        <div class="doctor-home-card" style="background:#f8fafc;border:1px solid rgba(14,30,61,0.08)">
+          <a href="#raajvi" class="doctor-home-img-wrap detail-tab-btn" data-target="#raajvi">
+            <img src="images/doctor_raajvi.png" alt="Dr. Raajvi Sawla Shah" class="doctor-home-img">
+            <span class="doctor-home-badge">Smile Lab</span>
+          </a>
+          <div class="doctor-home-body">
+            <div class="doctor-home-header">
+              <h3><a href="#raajvi" class="detail-tab-btn" data-target="#raajvi">Dr. Raajvi Sawla Shah</a></h3>
+              <div class="doctor-home-role">Orthodontist &amp; Smile Design Specialist</div>
+            </div>
+            <p class="doctor-home-bio">Braces, Clear Aligners, Smile Lab aesthetics, and personalized orthodontic care.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a href="index.html" class="logo" aria-label="Speciality Dental Studio"><img src="images/sds-logo.svg" alt="Speciality Dental Studio Logo" class="logo-emblem"><span>Speciality Dental Studio</span></a>
+      <div class="footer-contact">
+        <div class="phone"><a href="https://wa.me/919076455535?text=Hello%20Speciality%20Dental%20Studio!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" style="color:inherit;text-decoration:none">+91 90764 55535 (WhatsApp)</a></div>
+        <div class="email">Alt: <a href="tel:+919326089088" style="color:inherit;text-decoration:none">+91 93260 89088</a> / <a href="tel:+918828740678" style="color:inherit;text-decoration:none">+91 88287 40678</a></div>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <p><strong>Legacy of Dr. Falguni's Dental Clinic</strong> &mdash; Experience &amp; Technology Since 1991.<br>S.V. Road &amp; Sai Baba Nagar, Borivali West, Mumbai - 400092.<br>Specialists: Dr. Falguni Shah &bull; Dr. Meet Shah &bull; Dr. Raajvi Sawla Shah</p>
+        <a href="https://wa.me/919076455535?text=Hello%20Speciality%20Dental%20Studio!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn--white btn--sm">Book via WhatsApp <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      </div>
+      <div>
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="doctor-details.html"><strong>Our Doctors</strong></a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact &amp; Branches</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="cookies.html">Cookie Policy</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="instruction.html">Care Instructions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Follow us</h5>
+        <ul class="social-list">
+          <li><a href="https://www.instagram.com/speciality.dental.studio/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg> Instagram (@speciality.dental.studio)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Speciality Dental Studio (Legacy of Dr. Falguni's Dental Clinic). All Rights Reserved.</span>
+      <span>Borivali West, Mumbai - 400092&nbsp;&nbsp;&bull;&nbsp;&nbsp;<a href="privacy-policy.html">Privacy Policy</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;<a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js?v=20261213sds"></script>
+<!-- FLOATING ACTION CONCIERGE -->
+<div class="floating-concierge" id="floating-concierge">
+  <a href="tel:+919076455535" class="concierge-call-btn" title="Call Speciality Dental Studio: +91 90764 55535">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+  <a href="https://wa.me/919076455535?text=Hello%20Speciality%20Dental%20Studio!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="concierge-book-btn" title="Book via WhatsApp">
+    <span>WhatsApp Book</span>
+    <span class="pulse-dot"></span>
+  </a>
+</div>
+
+</body>
+</html>
